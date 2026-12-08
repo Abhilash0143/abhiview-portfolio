@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import type { PageId } from './SiteHeader.vue'
 import HeroBot3D from './HeroBot3D.vue'
 import TechStackSection from './TechStackSection.vue'
+import MobilePlanDeck from './MobilePlanDeck.vue'
 import { usePlanDeckSpread } from '~/composables/usePlanDeckSpread'
 
 export type ProjectKey = 'maruthi' | 'inventory' | 'finance' | 'ausum' | 'ecommerce'
@@ -29,45 +30,40 @@ const offeredServices = [
     id: 'uiux',
     code: '01',
     title: 'UI/UX Design',
-    description:
-      'User journey mapping, clean wireframes, and interactive Figma prototypes so the flow feels effortless before development starts.',
-    deliverables: ['User flows & wireframes', 'Interactive Figma prototypes', 'Component & design system', 'Mobile-first layouts'],
+    description: 'User flows, clean wireframes, and interactive Figma prototypes.',
+    deliverables: ['User flows & wireframes', 'Figma prototypes', 'Design systems', 'Mobile-first UI'],
     timeline: '4–7 Days',
   },
   {
     id: 'logo',
     code: '02',
     title: 'Logo & Brand Identity',
-    description:
-      'Custom vector logo marks, color systems, and typography built in Photoshop, Canva, and Illustrator.',
-    deliverables: ['Original vector logo concepts', 'Color & font system', 'Favicon & social media kit', 'Brand usage guide'],
+    description: 'Custom vector marks, color palettes, and launch-ready assets.',
+    deliverables: ['Original logo concepts', 'Color & fonts', 'Social media kit', 'Brand guide'],
     timeline: '3–5 Days',
   },
   {
     id: 'design',
     code: '03',
     title: 'Website Design',
-    description:
-      'Clear, responsive page layouts with intentional motion and direct paths for visitors to contact or buy.',
-    deliverables: ['Custom landing & subpages', 'Interactive hover & scroll motion', 'Dark or light visual theme', 'Accessibility contrast pass'],
+    description: 'Responsive conversion-focused layouts with subtle motion.',
+    deliverables: ['Landing & subpages', 'Scroll & hover motion', 'Dark / light themes', 'Contrast QA'],
     timeline: '5–8 Days',
   },
   {
     id: 'dev',
     code: '04',
     title: 'Website & App Development',
-    description:
-      'Fast, clean React, Vue/Nuxt & ExpressJS builds paired with PostgreSQL/Supabase data layers, technical SEO, and AWS or Cloudflare hosting.',
-    deliverables: ['React / Vue / Nuxt frontend', 'ExpressJS, PostgreSQL & Supabase', 'Technical SEO & Core Web Vitals', 'AWS, Cloudflare DNS & SSL'],
+    description: 'React, Vue/Nuxt, ExpressJS & Postgres built for cloud speed.',
+    deliverables: ['React / Vue / Nuxt', 'Express & Postgres', 'Technical SEO', 'AWS & Cloudflare'],
     timeline: '1–3 Weeks',
   },
   {
     id: 'revamp',
     code: '05',
     title: 'Website Revamp & Care',
-    description:
-      'Refresh outdated sites, swap copy or banners, fix responsive bugs, and keep your hosting healthy.',
-    deliverables: ['UI redesign & polish', 'Content & banner updates', 'Speed & mobile bug fixes', 'Cloudflare DNS & SSL care'],
+    description: 'Modernize dated sites, update banners, and fix mobile bugs.',
+    deliverables: ['UI redesign & polish', 'Content updates', 'Speed & mobile fixes', 'DNS & SSL care'],
     timeline: '2–5 Days',
   },
 ] as const
@@ -135,35 +131,35 @@ const processSteps = [
     step: '01',
     phase: 'Discovery',
     duration: 'Day 1–2',
-    summary: 'Align on goals, sitemap, and the right launch or handover plan.',
-    outputs: ['Scope & Sitemap', 'Plan Selection'],
+    summary: 'Align goals, sitemap, and plan scope.',
+    outputs: ['Scope & Sitemap', 'Plan Match'],
   },
   {
     step: '02',
     phase: 'Design & Logo',
     duration: 'Day 3–6',
-    summary: 'Shape wireframes, brand marks, and interactive Figma previews.',
-    outputs: ['Brand & Palette', 'Figma Prototype'],
+    summary: 'Craft brand marks and Figma screens.',
+    outputs: ['Brand & Palette', 'Figma UI'],
   },
   {
     step: '03',
     phase: 'Development',
     duration: 'Day 7–14',
-    summary: 'Build frontend, backend APIs, and responsive interactions on staging.',
+    summary: 'Build frontend, APIs, and staging site.',
     outputs: ['Frontend & API', 'Live Staging'],
   },
   {
     step: '04',
     phase: 'SEO & QA',
     duration: 'Day 15–17',
-    summary: 'Tune Core Web Vitals, schema markup, and cross-device layouts.',
-    outputs: ['Schema SEO', 'Speed & QA Pass'],
+    summary: 'Optimize Web Vitals, SEO, and mobile QA.',
+    outputs: ['Schema SEO', 'Speed QA'],
   },
   {
     step: '05',
     phase: 'Launch & Care',
     duration: 'Launch+',
-    summary: 'Deploy domain and SSL, then hand over the repo or run ongoing care.',
+    summary: 'Ship domain & SSL, handover or ongoing care.',
     outputs: ['Domain & SSL', 'Handover / Care'],
   },
 ]
@@ -215,26 +211,24 @@ const projects: {
     key: 'maruthi',
     category: 'web',
     number: '01',
-    badge: 'Production Client Site',
+    badge: 'Client Site • Live',
     badgeClass: 'bg-amber-500/10 border-amber-500/25 text-amber-400',
     title: 'Maruthi Homoeo Clinic & Pharmacy',
-    description:
-      'Custom logo identity, cultural color storytelling, responsive web build, technical SEO schema, and Cloudflare DNS/email routing for a live healthcare clinic and pharmacy.',
+    description: 'Custom brand logo, clinic UX, local SEO schema & Cloudflare hosting.',
     repo: 'https://github.com/maruthihomoeo/Maruthi-Homoeo',
     liveUrl: 'https://maruthihomoeo.com',
     liveLabel: 'maruthihomoeo.com',
     snapshotImage: '/projects/maruthi-site.jpg',
-    tags: ['Logo & Brand', 'UI/UX', 'Technical SEO', 'Cloudflare DNS'],
+    tags: ['Logo & Brand', 'UI/UX', 'Technical SEO', 'Cloudflare'],
   },
   {
     key: 'finance',
     category: 'app',
     number: '02',
-    badge: 'FinTech Analytics • Live App',
+    badge: 'FinTech Analytics',
     badgeClass: 'bg-amber-500/10 border-amber-500/25 text-amber-400',
     title: 'Executive Finance & Cash-Flow Dashboard',
-    description:
-      'Strictly typed TypeScript analytics workspace converting financial ledgers into clear cash-flow visualizations and burn metrics.',
+    description: 'Type-safe TypeScript dashboard turning ledgers into cash-flow & KPI visuals.',
     repo: 'https://github.com/Abhilash0143/Finance-Dashboard',
     liveUrl: 'https://finance-dashboard-abhilash.vercel.app/',
     liveLabel: 'finance-dashboard-abhilash.vercel.app',
@@ -245,41 +239,39 @@ const projects: {
     key: 'ecommerce',
     category: 'ecommerce',
     number: '03',
-    badge: 'E-Commerce Storefront • Live App',
+    badge: 'E-Commerce • Live',
     badgeClass: 'bg-sky-400/10 border-sky-400/25 text-sky-400',
-    title: 'E-Commerce Storefront & Shopping Experience',
-    description:
-      'Responsive e-commerce store featuring product browsing, category filtering, cart management, and fast mobile checkout.',
+    title: 'E-Commerce Storefront',
+    description: 'Responsive store with instant category filtering and mobile cart checkout.',
     repo: 'https://github.com/Abhilash0143',
     liveUrl: 'https://e-commerce-project-abhilash.vercel.app/',
     liveLabel: 'e-commerce-project-abhilash.vercel.app',
     snapshotImage: '/projects/ecommerce-site.png',
-    tags: ['E-Commerce', 'Responsive UI', 'Cart & Checkout'],
+    tags: ['E-Commerce', 'Responsive UI', 'Cart State'],
   },
   {
     key: 'ausum',
     category: 'erp',
     number: '04',
-    badge: 'Internship • Private Manufacturing ERP',
+    badge: 'Private Manufacturing ERP',
     badgeClass: 'bg-amber-500/10 border-amber-500/25 text-amber-400',
-    title: 'Ausum — Gold Manufacturing Operations Dashboard',
-    description:
-      'Private internal platform for a gold jewellery manufacturer digitizing floor operations, from orders and weight audits to karigar billing.',
+    title: 'Ausum — Gold Manufacturing ERP',
+    description: 'Private floor ERP digitizing transfers, karigar billing & automated weight audits.',
     repo: '',
     isPrivate: true,
     impactStats: [
-      { value: '30%', label: 'Production Boost' },
-      { value: '20%', label: 'Fewer Errors' },
+      { value: '30%', label: 'Output' },
+      { value: '20%', label: 'Less Errors' },
       { value: '15+', label: 'Modules' },
       { value: '0', label: 'Downtime' },
     ],
     modules: [
-      { name: 'External & Store Transactions', detail: 'Order status, weight tracking, and timeline for outside clients & store.' },
-      { name: 'Artisan Output Tracking', detail: 'Daily karigar production, billing, outwork assignments, and completion status.' },
-      { name: 'Automated Audit Trail', detail: 'Real-time logs for material movement and weight discrepancies (-20% errors).' },
-      { name: 'Delivery Date Calendar', detail: 'Promised delivery dates with overdue alerts and team workload visibility.' },
-      { name: 'Stock Reports & Ledger', detail: 'Live stock reports, item-wise ledger, and bulk data import.' },
-      { name: 'Teams & Access Control', detail: 'Role-based access for owners, managers, and floor staff.' },
+      { name: 'Transfers', detail: 'Order status and weight tracking across store & outside clients.' },
+      { name: 'Karigar Billing', detail: 'Daily artisan output, outwork assignments & billing logs.' },
+      { name: 'Audit Trail', detail: 'Live material movement logs cutting weight discrepancies by 20%.' },
+      { name: 'Delivery Calendar', detail: 'Target delivery dates with overdue flags and floor workload.' },
+      { name: 'Stock Ledger', detail: 'Live stock reports, item ledgers & bulk import.' },
+      { name: 'Role Access', detail: 'Granular permissions for owners, managers & floor staff.' },
     ],
     tags: ['Manufacturing ERP', 'Audit Trail', 'RBAC'],
   },
@@ -289,14 +281,13 @@ const projects: {
     number: '05',
     badge: 'Operations App • Vue',
     badgeClass: 'bg-sky-400/10 border-sky-400/25 text-sky-400',
-    title: 'Inventory & Inbound Operations System',
-    description:
-      'Reactive Vue.js stock control and inbound shipment tracking app replacing manual spreadsheets with SKU search and threshold alerts.',
+    title: 'Inventory & Inbound Operations App',
+    description: 'Reactive Vue.js stock control replacing spreadsheets with instant SKU alerts.',
     repo: 'https://github.com/Abhilash0143/Inventory-Management-System',
     highlights: [
-      'Deterministic inbound shipment & batch logging',
-      'Instant multi-field SKU filtering & low-stock flags',
-      'Keyboard-friendly warehouse operator workflows',
+      'Inbound shipment & batch logging',
+      'Instant SKU search & low-stock alerts',
+      'Keyboard-friendly warehouse flows',
     ],
     tags: ['Vue.js', 'State Mgmt', 'CRUD'],
   },
@@ -406,60 +397,60 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
     <TechStackSection />
 
     <!-- =================================================================== -->
-    <!-- SELECTED WORK (1 PER ROW, CLEAN ALTERNATING PREVIEW)                -->
+    <!-- SELECTED WORK (STACKED SCROLL DECK ON MOBILE & DESKTOP)             -->
     <!-- =================================================================== -->
-    <section id="work-showcase" class="py-20 border-b border-white/[0.06]">
-      <div class="mb-10">
+    <section id="work-showcase" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="mb-7 sm:mb-10">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 block mb-2">01 / Selected Work</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster">Shipped Products</h2>
       </div>
 
-      <!-- Stacked Scroll Deck (Sticky Layered Cards on Desktop/Tablet, Clean Vertical Stack on Mobile) -->
-      <div class="relative space-y-6 md:space-y-10 pb-4">
+      <!-- Stacked Scroll Deck (Sticky Layered Cards across Mobile, Tablet & Desktop) -->
+      <div class="relative space-y-5 sm:space-y-10 pb-6 sm:pb-4">
         <article
           v-for="(project, pIdx) in projects"
           :key="project.key"
           :style="{
-            top: `${84 + pIdx * 14}px`,
+            '--stack-idx': pIdx,
             zIndex: pIdx + 1,
           }"
-          class="md:sticky rounded-3xl bg-[#0F0F15] border border-white/[0.11] hover:border-amber-500/35 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-[0_-20px_48px_-14px_rgba(0,0,0,0.92),0_20px_40px_-18px_rgba(0,0,0,0.8)] transition-colors duration-300"
+          class="sticky top-[calc(4.6rem+var(--stack-idx)*0.55rem)] sm:top-[calc(5.25rem+var(--stack-idx)*0.85rem)] rounded-3xl bg-[#0F0F15] border border-white/[0.11] hover:border-amber-500/35 p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 items-center shadow-[0_-18px_42px_-12px_rgba(0,0,0,0.94),0_18px_36px_-16px_rgba(0,0,0,0.85)] transition-colors duration-300"
         >
-          <!-- Details Column (Alternates Left / Right) -->
+          <!-- Details Column (Alternates Left / Right on Desktop) -->
           <div
             :class="[
-              'lg:col-span-5 flex flex-col justify-between space-y-5',
+              'lg:col-span-5 flex flex-col justify-between space-y-3 sm:space-y-5',
               pIdx % 2 === 1 ? 'lg:order-2' : 'lg:order-1',
             ]"
           >
-            <div class="space-y-3">
+            <div class="space-y-2 sm:space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span :class="['px-2.5 py-1 rounded-md border font-mono text-[11px]', project.badgeClass]">
+                <span :class="['px-2.5 py-0.5 sm:py-1 rounded-md border font-mono text-[10px] sm:text-[11px]', project.badgeClass]">
                   {{ project.badge }}
                 </span>
                 <span class="font-mono text-xs text-zinc-500">{{ project.number }}</span>
               </div>
 
-              <h3 class="font-display text-2xl font-semibold text-alabaster">
+              <h3 class="font-display text-xl sm:text-2xl font-semibold text-alabaster leading-snug">
                 {{ project.title }}
               </h3>
 
-              <p class="text-sm text-zinc-400 leading-relaxed">
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3 sm:line-clamp-none">
                 {{ project.description }}
               </p>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400">
-              <span v-for="tag in project.tags" :key="tag" class="px-2.5 py-1 rounded bg-white/[0.04]">{{ tag }}</span>
+            <div class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px] text-zinc-400">
+              <span v-for="tag in project.tags" :key="tag" class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/[0.04]">{{ tag }}</span>
             </div>
 
-            <div class="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+            <div class="pt-3 sm:pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
               <button
                 type="button"
                 class="font-mono text-xs text-amber-400 hover:underline cursor-pointer"
                 @click="emit('openProject', project.key)"
               >
-                View Case Study &amp; Process &rarr;
+                View Case Study &rarr;
               </button>
 
               <div class="flex items-center gap-3 font-mono text-xs">
@@ -486,7 +477,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
             </div>
           </div>
 
-          <!-- Clean Preview Column (Alternates Right / Left) -->
+          <!-- Clean Preview Column (Alternates Right / Left on Desktop) -->
           <div
             :class="[
               'lg:col-span-7 rounded-2xl bg-[#08080A] border border-white/10 overflow-hidden',
@@ -495,8 +486,8 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
           >
             <!-- MODE A: Interactive Snapshot Preview Card -->
             <template v-if="project.snapshotImage">
-              <div class="px-3.5 sm:px-4 py-2.5 bg-zinc-950 border-b border-white/[0.07] flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 font-mono text-xs text-zinc-300 min-w-0">
+              <div class="px-3 sm:px-4 py-2 sm:py-2.5 bg-zinc-950 border-b border-white/[0.07] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-mono text-[11px] sm:text-xs text-zinc-300 min-w-0">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                   <span class="truncate">{{ project.liveLabel }}</span>
                 </div>
@@ -506,18 +497,18 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
                     :href="project.liveUrl"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="px-2.5 py-1 rounded bg-white/[0.06] text-zinc-200 hover:text-amber-400 transition-colors"
+                    class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-white/[0.06] text-zinc-200 hover:text-amber-400 transition-colors"
                   >
                     Visit Live &nearr;
                   </a>
                 </div>
               </div>
 
-              <!-- Interactive Hoverable Snapshot Stage -->
+              <!-- Interactive Hoverable / Tappable Snapshot Stage -->
               <div
                 role="button"
                 tabindex="0"
-                class="group relative w-full aspect-[16/10] min-h-[250px] max-h-[540px] bg-[#0B0B0F] overflow-hidden cursor-pointer select-none"
+                class="group relative w-full h-[175px] sm:h-auto sm:aspect-[16/10] sm:min-h-[250px] sm:max-h-[540px] bg-[#0B0B0F] overflow-hidden cursor-pointer select-none"
                 @mousemove="(e) => onSnapMove(e, project.key)"
                 @mouseleave="onSnapLeave"
                 @click="emit('openProject', project.key)"
@@ -538,12 +529,12 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
                   }"
                 ></div>
 
-                <!-- Interactive Action Bar Revealed Smoothly on Hover -->
+                <!-- Interactive Action Bar Revealed Smoothly on Hover (Desktop) / Subtle Hint on Tap -->
                 <div
-                  class="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-[#08080A]/95 via-[#08080A]/65 to-transparent flex items-center justify-between gap-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                  class="pointer-events-none absolute inset-x-0 bottom-0 p-3.5 sm:p-5 bg-gradient-to-t from-[#08080A]/95 via-[#08080A]/65 to-transparent flex items-center justify-between gap-3 sm:opacity-0 sm:translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
                 >
-                  <span class="font-mono text-xs text-amber-300 font-semibold">Click to open full case study &rarr;</span>
-                  <span class="px-2.5 py-1 rounded-md bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-200">
+                  <span class="font-mono text-[11px] sm:text-xs text-amber-300 font-semibold">Open case study &rarr;</span>
+                  <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-zinc-900/90 border border-white/10 font-mono text-[10px] text-zinc-200">
                     Case Study
                   </span>
                 </div>
@@ -552,11 +543,11 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <!-- MODE B: Ausum Private ERP Modules & Impact Summary -->
             <template v-else-if="project.isPrivate && project.modules">
-              <div class="p-5 sm:p-6 space-y-5">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                  <div v-for="stat in project.impactStats" :key="stat.label" class="text-center p-2.5 rounded-xl bg-white/[0.03]">
-                    <div class="font-display font-bold text-lg sm:text-xl text-amber-400">{{ stat.value }}</div>
-                    <div class="font-mono text-[10px] text-zinc-400">{{ stat.label }}</div>
+              <div class="p-3.5 sm:p-6 space-y-3 sm:space-y-5">
+                <div class="grid grid-cols-4 gap-1.5 sm:gap-3">
+                  <div v-for="stat in project.impactStats" :key="stat.label" class="text-center p-2 sm:p-2.5 rounded-xl bg-white/[0.03]">
+                    <div class="font-display font-bold text-sm sm:text-xl text-amber-400">{{ stat.value }}</div>
+                    <div class="font-mono text-[9px] sm:text-[10px] text-zinc-400 truncate">{{ stat.label }}</div>
                   </div>
                 </div>
 
@@ -566,7 +557,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
                     :key="mod.name"
                     type="button"
                     :class="[
-                      'px-3 py-1.5 rounded-lg font-mono text-[11px] transition-colors cursor-pointer',
+                      'px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg font-mono text-[10px] sm:text-[11px] transition-colors cursor-pointer',
                       activeAusumModule === mIdx
                         ? 'bg-amber-500 text-zinc-950 font-semibold'
                         : 'bg-white/[0.04] text-zinc-300 hover:bg-white/[0.08]',
@@ -577,7 +568,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
                   </button>
                 </div>
 
-                <p class="text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/[0.06]">
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed pt-1 border-t border-white/[0.06]">
                   {{ project.modules[activeAusumModule].detail }}
                 </p>
               </div>
@@ -585,10 +576,10 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <!-- MODE C: Clean Architecture Summary for Repo Apps -->
             <template v-else-if="project.highlights">
-              <div class="p-6 sm:p-7 space-y-4">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Key Engineering Highlights</div>
-                <ul class="space-y-3 text-sm text-zinc-300">
-                  <li v-for="item in project.highlights" :key="item" class="flex items-start gap-2.5">
+              <div class="p-4 sm:p-7 space-y-2.5 sm:space-y-4">
+                <div class="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-500">Key Engineering Highlights</div>
+                <ul class="space-y-2 sm:space-y-3 text-xs sm:text-sm text-zinc-300">
+                  <li v-for="item in project.highlights" :key="item" class="flex items-start gap-2">
                     <span class="text-amber-400 mt-0.5">&#10003;</span>
                     <span>{{ item }}</span>
                   </li>
@@ -603,16 +594,16 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
     <!-- =================================================================== -->
     <!-- SERVICES INDEX (STICKY EDITORIAL SPLIT, OPEN HAIRLINE ROWS)         -->
     <!-- =================================================================== -->
-    <section id="home-services" class="py-20 border-b border-white/[0.06]">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+    <section id="home-services" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-start">
         <!-- Sticky Left Overview -->
-        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4 sm:space-y-5">
           <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 block">Services</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster leading-[1.1]">
             Design, code, and upkeep under one roof.
           </h2>
           <p class="text-sm text-zinc-400 leading-relaxed">
-            Every engagement spans from brand marks and Figma wireframes to full-stack development, revamps, and cloud hosting.
+            Brand identity, Figma UI/UX, full-stack web apps, revamps, and cloud hosting.
           </p>
 
           <button
@@ -634,10 +625,10 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
           >
             <button
               type="button"
-              class="w-full py-6 px-3 sm:px-5 text-left flex items-start justify-between gap-4 cursor-pointer"
+              class="w-full py-4 sm:py-6 px-2.5 sm:px-5 text-left flex items-start justify-between gap-3 sm:gap-4 cursor-pointer"
               @click="toggleServiceRow(idx)"
             >
-              <div class="flex items-start gap-4 min-w-0">
+              <div class="flex items-start gap-3 sm:gap-4 min-w-0">
                 <span
                   :class="[
                     'font-mono text-xs pt-1 shrink-0 transition-colors',
@@ -647,14 +638,14 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
                   {{ svc.code }}
                 </span>
 
-                <div class="space-y-1.5 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <h3 class="font-display text-lg sm:text-xl font-bold text-alabaster">{{ svc.title }}</h3>
-                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/[0.04] text-zinc-400">
+                <div class="space-y-1 sm:space-y-1.5 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                    <h3 class="font-display text-base sm:text-xl font-bold text-alabaster">{{ svc.title }}</h3>
+                    <span class="font-mono text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-white/[0.04] text-zinc-400">
                       {{ svc.timeline }}
                     </span>
                   </div>
-                  <p class="text-sm text-zinc-400 leading-relaxed max-w-2xl">{{ svc.description }}</p>
+                  <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-2xl">{{ svc.description }}</p>
                 </div>
               </div>
 
@@ -671,12 +662,12 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
             </button>
 
             <!-- Expanded Deliverables + Direct Quote Link -->
-            <div v-if="activeServiceIdx === idx" class="px-3 sm:px-5 pb-6 pl-10 sm:pl-14 space-y-4">
-              <div class="flex flex-wrap gap-2">
+            <div v-if="activeServiceIdx === idx" class="px-2.5 sm:px-5 pb-5 sm:pb-6 pl-9 sm:pl-14 space-y-3.5 sm:space-y-4">
+              <div class="flex flex-wrap gap-1.5 sm:gap-2">
                 <span
                   v-for="item in svc.deliverables"
                   :key="item"
-                  class="px-3 py-1 rounded-lg bg-zinc-950/90 border border-white/[0.07] font-mono text-xs text-zinc-300"
+                  class="px-2.5 sm:px-3 py-1 rounded-lg bg-zinc-950/90 border border-white/[0.07] font-mono text-[11px] sm:text-xs text-zinc-300"
                 >
                   &#10003; {{ item }}
                 </span>
@@ -697,18 +688,18 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
     <!-- =================================================================== -->
     <!-- PROCESS (CONNECTED 5-STAGE MILESTONE RAIL — ZERO BOX REPETITION)    -->
     <!-- =================================================================== -->
-    <section id="home-process" class="py-16 sm:py-20 border-b border-white/[0.06]">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+    <section id="home-process" class="py-14 sm:py-20 border-b border-white/[0.06]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 mb-8 sm:mb-12">
         <div class="space-y-2">
           <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 block">Process</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster">From Idea to Live</h2>
         </div>
-        <span class="font-mono text-xs text-zinc-400">Typical launch: 2–3 weeks end-to-end</span>
+        <span class="font-mono text-xs text-zinc-400">2–3 weeks end-to-end</span>
       </div>
 
       <!-- Desktop Horizontal Track / Mobile Left Rail -->
       <div class="relative">
-        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-5 border-l lg:border-l-0 border-white/10 pl-6 lg:pl-0">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-5 border-l lg:border-l-0 border-white/10 pl-6 lg:pl-0">
           <div
             v-for="(item, idx) in processSteps"
             :key="item.step"
@@ -764,26 +755,23 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
     <!-- =================================================================== -->
     <!-- 5. PLANS (DISTINCTIVE QUOTE TIERS)                                  -->
     <!-- =================================================================== -->
-    <section id="home-plans" class="py-20">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10">
+    <section id="home-plans" class="py-14 sm:py-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-5 mb-7 sm:mb-10">
         <div>
           <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 block mb-2">04 / Plans</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster mb-2">
-            Pick a plan name to request a quote.
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster">
+            Pick a plan to request a quote.
           </h2>
-          <p class="text-sm text-zinc-400 max-w-xl">
-            Every project is scoped to your goals, whether you want managed growth or full source ownership.
-          </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 self-start lg:self-end">
-          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/35">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <span class="font-mono text-xs text-amber-300 font-semibold">Starting at just &#8377;10,000</span>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 lg:self-end">
+          <div class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl sm:rounded-full bg-amber-500/10 border border-amber-500/35">
+            <span class="w-2 h-2 rounded-full bg-amber-400 hidden sm:inline"></span>
+            <span class="font-mono text-[11px] sm:text-xs text-amber-300 font-semibold">From &#8377;10,000</span>
           </div>
           <button
             type="button"
-            class="px-3.5 py-2 rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 font-mono text-xs text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer"
+            class="px-3.5 py-2 rounded-xl sm:rounded-full bg-zinc-900/90 hover:bg-zinc-800 border border-white/10 font-mono text-[11px] sm:text-xs text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer text-center"
             @click="emit('navigate', 'compare')"
           >
             Compare Plans &rarr;
@@ -791,12 +779,16 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         </div>
       </div>
 
-      <div ref="homePlansGridRef" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-stretch relative">
+      <!-- MOBILE VIEW (< lg): Unified 5-Plan Segmented Deck -->
+      <MobilePlanDeck @choose-plan="(name, scope) => emit('choosePlan', name, scope)" />
+
+      <!-- DESKTOP VIEW (lg+): 3-Card Deck Spread -->
+      <div ref="homePlansGridRef" class="hidden lg:grid grid-cols-12 gap-6 mb-8 items-stretch relative">
         <!-- LaunchPad (Stacked behind Growth Engine on scroll-in, emerges left) -->
         <div
           :style="leftCardStyle"
           :class="[
-            'lg:col-span-4 rounded-3xl bg-[#101015] border border-white/10 p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-white/25 relative z-10 will-change-transform',
+            'col-span-4 rounded-3xl bg-[#101015] border border-white/10 p-7 flex flex-col justify-between transition-colors hover:border-white/25 relative z-10 will-change-transform',
             { 'pointer-events-none': wingsHidden },
           ]"
         >
@@ -809,7 +801,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <h3 class="font-display text-2xl font-bold text-alabaster mb-1.5">LaunchPad</h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-5">
-              Fast, reliable web presence for clinics, creators, and local brands using a clean template-style layout with routine care handled.
+              Clean structured template-style website launched quickly with hosting &amp; routine care handled.
             </p>
 
             <div class="grid grid-cols-2 gap-2.5 pt-5 border-t border-white/[0.07] mb-7">
@@ -840,7 +832,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         <!-- Growth Engine (Front Center Anchor Deck Card) -->
         <div
           :style="centerCardStyle"
-          class="lg:col-span-4 rounded-3xl bg-gradient-to-b from-[#291C0B] via-[#15110B] to-[#0B0B0F] border border-amber-500/60 p-6 sm:p-7 flex flex-col justify-between relative z-20 shadow-[0_0_45px_rgba(245,158,11,0.16)] will-change-transform"
+          class="col-span-4 rounded-3xl bg-gradient-to-b from-[#291C0B] via-[#15110B] to-[#0B0B0F] border border-amber-500/60 p-7 flex flex-col justify-between relative z-20 shadow-[0_0_45px_rgba(245,158,11,0.16)] will-change-transform"
         >
           <div class="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-amber-500 text-zinc-950 font-mono text-[10px] font-bold tracking-wider uppercase">
             Most Requested
@@ -855,19 +847,19 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <h3 class="font-display text-2xl font-bold text-alabaster mb-1.5">Growth Engine</h3>
             <p class="text-sm text-zinc-300 leading-relaxed mb-5">
-              Custom UI/UX, original logo work, strong search optimization, and priority updates for businesses focused on growth.
+              Custom logo, original UI/UX, strong schema SEO &amp; priority updates for growing teams.
             </p>
 
             <div class="px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 mb-5">
               <span class="font-mono text-[11px] text-amber-300 block">
-                Includes custom logo, Figma UI/UX, monthly reports &amp; Cloudflare DNS care
+                Includes custom logo, Figma UI/UX, monthly reports &amp; Cloudflare DNS
               </span>
             </div>
 
             <ul class="space-y-2.5 text-sm text-zinc-200 border-t border-amber-500/20 pt-4 mb-7">
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Custom UI/UX &amp; brand identity</li>
               <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Priority design &amp; content updates</li>
-              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Deep schema SEO &amp; monthly analytics</li>
+              <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Deep schema SEO &amp; analytics</li>
             </ul>
           </div>
 
@@ -884,7 +876,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         <div
           :style="rightCardStyle"
           :class="[
-            'lg:col-span-4 rounded-3xl bg-gradient-to-br from-[#0F1D2C] via-[#0C1017] to-[#0A0A0D] border border-sky-400/35 p-6 sm:p-7 flex flex-col justify-between transition-colors hover:border-sky-400/55 relative z-10 will-change-transform',
+            'col-span-4 rounded-3xl bg-gradient-to-br from-[#0F1D2C] via-[#0C1017] to-[#0A0A0D] border border-sky-400/35 p-7 flex flex-col justify-between transition-colors hover:border-sky-400/55 relative z-10 will-change-transform',
             { 'pointer-events-none': wingsHidden },
           ]"
         >
@@ -897,7 +889,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <h3 class="font-display text-2xl font-bold text-alabaster mb-1.5">Sovereign Build</h3>
             <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-              Custom UI/UX, brand design, and codebase built with zero lock-in. Every repository and asset transfers directly to you.
+              Custom brand, UI/UX &amp; production code transferred directly with zero lock-in.
             </p>
 
             <div class="px-3.5 py-2.5 rounded-xl bg-sky-500/[0.08] border border-sky-400/20 mb-4">
@@ -922,8 +914,8 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
             <ul class="space-y-2 text-sm text-zinc-300 border-t border-white/[0.07] pt-4 mb-7">
               <li class="flex items-center gap-2"><span class="text-sky-400">&#10003;</span> Custom UI/UX, brand &amp; codebase</li>
-              <li class="flex items-center gap-2"><span class="text-sky-400">&#10003;</span> Client-owned hosting &amp; domain setup</li>
-              <li class="flex items-center gap-2"><span class="text-sky-400">&#10003;</span> Launch SEO &amp; team documentation</li>
+              <li class="flex items-center gap-2"><span class="text-sky-400">&#10003;</span> Client-owned hosting &amp; domain</li>
+              <li class="flex items-center gap-2"><span class="text-sky-400">&#10003;</span> Launch SEO &amp; documentation</li>
             </ul>
           </div>
 
@@ -943,10 +935,10 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         </div>
       </div>
 
-      <!-- Existing Site Revamp + Commerce & Web Apps Split Row -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Desktop Only Secondary Row: Existing Site Revamp + Commerce & Web Apps -->
+      <div class="hidden lg:grid grid-cols-2 gap-6">
         <!-- Revamp & Updates (Existing Sites) -->
-        <div class="rounded-3xl bg-gradient-to-br from-emerald-500/[0.09] via-[#0B1210] to-[#0A0D0C] border border-emerald-500/35 p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="rounded-3xl bg-gradient-to-br from-emerald-500/[0.09] via-[#0B1210] to-[#0A0D0C] border border-emerald-500/35 p-7 flex flex-col justify-between gap-5">
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
@@ -955,7 +947,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
               <h3 class="font-display text-lg font-bold text-alabaster">Revamp &amp; Updates</h3>
             </div>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Need an existing website redesigned, copy &amp; banners updated, mobile layout bugs fixed, or ongoing monthly updates without starting over?
+              Modernize dated pages, update banners &amp; copy, fix mobile bugs, or run ongoing monthly care.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
               <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-200 border border-emerald-500/25">Site Redesign</span>
@@ -965,7 +957,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
           </div>
           <button
             type="button"
-            class="px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-semibold text-xs sm:text-sm shrink-0 cursor-pointer self-start"
+            class="self-start px-5 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-semibold text-sm shrink-0 cursor-pointer"
             @click="emit('choosePlan', 'Revamp & Updates', 'Existing Site Redesign & Content Updates')"
           >
             Quote Revamp &amp; Updates &rarr;
@@ -973,7 +965,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         </div>
 
         <!-- Commerce & Web Apps -->
-        <div class="rounded-3xl bg-charcoal border border-white/[0.08] p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="rounded-3xl bg-charcoal border border-white/[0.08] p-7 flex flex-col justify-between gap-5">
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/25">
@@ -982,7 +974,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
               <h3 class="font-display text-lg font-bold text-alabaster">Commerce &amp; Web Apps</h3>
             </div>
             <p class="text-sm text-zinc-400 leading-relaxed">
-              Building an online store, multi-role ERP workflow, or financial dashboard? Scoped and quoted clearly by product requirements.
+              Online stores, Razorpay/Stripe checkouts, multi-role ERPs &amp; custom operations dashboards.
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
               <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300 border border-white/[0.07]">E-Commerce &amp; Cart</span>
@@ -992,7 +984,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
           </div>
           <button
             type="button"
-            class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-xs sm:text-sm shrink-0 cursor-pointer self-start"
+            class="self-start px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm shrink-0 cursor-pointer"
             @click="emit('choosePlan', 'Bespoke Commerce & Apps', 'Custom Storefront, ERP or Web App')"
           >
             Scope Custom Build &rarr;

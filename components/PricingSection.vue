@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import type { PageId } from './SiteHeader.vue'
+import MobilePlanDeck from './MobilePlanDeck.vue'
 import { usePlanDeckSpread } from '~/composables/usePlanDeckSpread'
 
 const emit = defineEmits<{
@@ -8,9 +9,6 @@ const emit = defineEmits<{
   (e: 'choosePlan', planName: string, scopeLabel?: string): void
 }>()
 
-type MobilePlanTab = 'launchpad' | 'growth' | 'sovereign'
-
-const activeMobilePlan = ref<MobilePlanTab>('growth')
 const addCareLite = ref(false)
 const pagePlansGridRef = ref<HTMLElement | null>(null)
 const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanDeckSpread(pagePlansGridRef)
@@ -52,203 +50,8 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         </div>
       </div>
 
-      <!-- MOBILE VIEW (< lg): Interactive 3-Plan Tab Switcher (Fits 1 Screen, Zero Bloat) -->
-      <div class="lg:hidden space-y-5 mb-8">
-        <!-- Segmented Tier Tabs -->
-        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-[#101016] border border-white/[0.08]">
-          <button
-            type="button"
-            :class="[
-              'py-2.5 px-2 rounded-xl font-mono text-[11px] font-semibold transition-all cursor-pointer text-center',
-              activeMobilePlan === 'launchpad'
-                ? 'bg-zinc-800 text-alabaster shadow-sm border border-white/15'
-                : 'text-zinc-400 hover:text-zinc-200',
-            ]"
-            @click="activeMobilePlan = 'launchpad'"
-          >
-            LaunchPad
-          </button>
-
-          <button
-            type="button"
-            :class="[
-              'py-2.5 px-2 rounded-xl font-mono text-[11px] font-bold transition-all cursor-pointer text-center',
-              activeMobilePlan === 'growth'
-                ? 'bg-amber-500 text-zinc-950 shadow-[0_6px_16px_-4px_rgba(245,158,11,0.5)]'
-                : 'text-amber-300/80 hover:text-amber-300',
-            ]"
-            @click="activeMobilePlan = 'growth'"
-          >
-            Growth ★
-          </button>
-
-          <button
-            type="button"
-            :class="[
-              'py-2.5 px-2 rounded-xl font-mono text-[11px] font-semibold transition-all cursor-pointer text-center',
-              activeMobilePlan === 'sovereign'
-                ? 'bg-sky-500/20 text-sky-200 border border-sky-400/45 shadow-sm'
-                : 'text-sky-300/75 hover:text-sky-200',
-            ]"
-            @click="activeMobilePlan = 'sovereign'"
-          >
-            Sovereign
-          </button>
-        </div>
-
-        <!-- Mobile Active Plan Spotlight Card -->
-        <!-- 1. LaunchPad -->
-        <div
-          v-if="activeMobilePlan === 'launchpad'"
-          class="rounded-3xl bg-[#101015] border border-white/10 p-5 space-y-5"
-        >
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-zinc-800 text-zinc-300 border border-white/10">
-                Template-Style Build
-              </span>
-              <span class="font-mono text-[10px] text-zinc-400">Uses existing brand</span>
-            </div>
-            <h2 class="font-display text-2xl font-bold text-alabaster">LaunchPad</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Structured template-style site launched quickly for clinics, creators, and local brands with routine upkeep handled.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 pt-4 border-t border-white/[0.07]">
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-              <span class="font-mono text-[10px] text-amber-400 block">LAYOUT</span>
-              <span class="text-xs font-medium text-alabaster">Template-Style</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-              <span class="font-mono text-[10px] text-amber-400 block">CARE</span>
-              <span class="text-xs font-medium text-alabaster">Routine Upkeep</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-              <span class="font-mono text-[10px] text-amber-400 block">INFRA</span>
-              <span class="text-xs font-medium text-alabaster">Hosting &amp; SSL</span>
-            </div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-              <span class="font-mono text-[10px] text-amber-400 block">SEARCH</span>
-              <span class="text-xs font-medium text-alabaster">Foundational SEO</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="w-full py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-alabaster font-semibold text-sm transition-colors cursor-pointer"
-            @click="emit('choosePlan', 'LaunchPad', 'Template-Style Managed Website')"
-          >
-            Quote LaunchPad &rarr;
-          </button>
-        </div>
-
-        <!-- 2. Growth Engine -->
-        <div
-          v-else-if="activeMobilePlan === 'growth'"
-          class="rounded-3xl bg-gradient-to-b from-[#291C0B] via-[#15110B] to-[#0B0B0F] border border-amber-500/55 p-5 space-y-5 shadow-[0_0_35px_rgba(245,158,11,0.14)]"
-        >
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500 text-zinc-950 font-bold">
-                Most Requested
-              </span>
-              <span class="font-mono text-[10px] text-amber-300">Custom Brand + Care</span>
-            </div>
-            <h2 class="font-display text-2xl font-bold text-alabaster">Growth Engine</h2>
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-              Original UI/UX and logo design, strong schema SEO, Cloudflare DNS care, and monthly search reporting.
-            </p>
-          </div>
-
-          <ul class="space-y-2.5 text-xs text-zinc-200 border-t border-amber-500/20 pt-4">
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-              <span><strong class="text-alabaster">Custom UI/UX &amp; Logo:</strong> Brand marks, Figma layouts &amp; build</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-              <span><strong class="text-alabaster">Priority Maintenance:</strong> New sections, updates &amp; speed tuning</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-              <span><strong class="text-alabaster">Deep SEO &amp; DNS Care:</strong> Schema markup, Cloudflare &amp; monthly analytics</span>
-            </li>
-          </ul>
-
-          <button
-            type="button"
-            class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-colors cursor-pointer"
-            @click="emit('choosePlan', 'Growth Engine', 'Custom Brand, UI/UX, Deep SEO & Full Care')"
-          >
-            Quote Growth Engine &rarr;
-          </button>
-        </div>
-
-        <!-- 3. Sovereign Build -->
-        <div
-          v-else
-          class="rounded-3xl bg-gradient-to-br from-[#0F1D2C] via-[#0C1017] to-[#0A0A0D] border border-sky-400/40 p-5 space-y-5"
-        >
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-sky-500/15 text-sky-300 border border-sky-400/25">
-                100% Ownership
-              </span>
-              <span class="font-mono text-[10px] text-sky-300">Zero Lock-In</span>
-            </div>
-            <h2 class="font-display text-2xl font-bold text-alabaster">Sovereign Build</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              Custom UI/UX, logo, and production codebase delivered directly to your GitHub repo and hosting accounts.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            class="w-full text-left px-3.5 py-2.5 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-2"
-            :class="
-              addCareLite
-                ? 'bg-sky-500/15 border-sky-400/50 text-sky-200'
-                : 'bg-white/[0.02] border-white/10 text-zinc-400'
-            "
-            @click="addCareLite = !addCareLite"
-          >
-            <span class="font-mono text-[11px]">
-              {{ addCareLite ? '✓ Care Lite add-on selected' : '+ Add Care Lite (Upkeep)' }}
-            </span>
-            <span class="font-mono text-[10px] uppercase opacity-75">Optional</span>
-          </button>
-
-          <ul class="space-y-2 text-xs text-zinc-300 border-t border-white/[0.07] pt-4">
-            <li class="flex items-start gap-2">
-              <span class="text-sky-400">&#10003;</span>
-              <span>Custom UI/UX, logo, and full-stack build</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-sky-400">&#10003;</span>
-              <span>Full Git repository, Figma &amp; domain setup</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-sky-400">&#10003;</span>
-              <span>Optional Care Lite maintenance anytime</span>
-            </li>
-          </ul>
-
-          <button
-            type="button"
-            class="w-full py-3.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/45 text-sky-200 font-semibold text-sm transition-colors cursor-pointer"
-            @click="
-              emit(
-                'choosePlan',
-                addCareLite ? 'Sovereign Build + Care Lite' : 'Sovereign Build',
-                addCareLite ? 'Custom Build, Handover + Care Lite' : 'Custom Build & Full Code Handover',
-              )
-            "
-          >
-            {{ addCareLite ? 'Quote Sovereign + Care Lite →' : 'Quote Sovereign Build →' }}
-          </button>
-        </div>
-      </div>
+      <!-- MOBILE VIEW (< lg): Unified 5-Plan Segmented Deck -->
+      <MobilePlanDeck @choose-plan="(name, scope) => emit('choosePlan', name, scope)" />
 
       <!-- DESKTOP VIEW (lg+): 3 Core Website Launch Plans Deck Spread -->
       <div ref="pagePlansGridRef" class="hidden lg:grid grid-cols-12 gap-6 items-stretch mb-8 relative">
@@ -433,8 +236,8 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
         </div>
       </div>
 
-      <!-- Secondary Pair: Existing Site Revamp + Commerce & Web Apps -->
-      <div class="space-y-3 sm:space-y-0 sm:grid sm:grid-cols-1 lg:grid-cols-2 sm:gap-6">
+      <!-- Desktop Only Secondary Pair: Existing Site Revamp + Commerce & Web Apps -->
+      <div class="hidden lg:grid grid-cols-2 gap-6">
         <!-- Revamp & Updates (Existing Sites) -->
         <div class="rounded-3xl bg-gradient-to-br from-emerald-500/[0.09] via-[#0B1210] to-[#0A0D0C] border border-emerald-500/35 p-5 sm:p-8 flex flex-col justify-between gap-4">
           <div class="space-y-2">
