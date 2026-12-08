@@ -149,38 +149,57 @@ async function handleInquirySubmit() {
 
 <template>
   <div id="page-contact" class="page-view">
-    <section class="pt-12 sm:pt-16 pb-24 space-y-10">
+    <section class="pt-6 sm:pt-14 pb-16 sm:pb-24 space-y-6 sm:space-y-10">
       <!-- Top Editorial Header -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/[0.07]">
-        <div class="max-w-2xl space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-5 sm:pb-8 border-b border-white/[0.07]">
+        <div class="max-w-2xl space-y-2 sm:space-y-3">
           <span class="font-mono text-xs uppercase tracking-[0.18em] text-amber-400 block">Contact</span>
-          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-alabaster leading-[1.08]">
+          <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-alabaster leading-[1.12]">
             Start a project or discuss a role.
           </h1>
           <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
-            Share your scope, chosen plan, or custom app requirements. You will receive a clear timeline and quote within 24 hours.
+            Share your scope, chosen plan, or custom app requirements. Clear quote and timeline within 24 hours.
           </p>
         </div>
 
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-zinc-900/90 border border-white/10 font-mono text-xs text-zinc-300 self-start lg:self-end shrink-0">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-zinc-900/90 border border-white/10 font-mono text-[11px] sm:text-xs text-zinc-300 self-start lg:self-end shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span>Bengaluru, IN &bull; Replies within 24h</span>
         </div>
       </div>
 
-      <!-- Balanced 12-Col Bento Split -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Left Column (5 cols): Direct Channels & Social Icons -->
-        <div class="lg:col-span-5 space-y-5">
+      <!-- Mobile Quick-Tap Channels Bar (lg:hidden, gives instant access before scrolling) -->
+      <div class="grid grid-cols-2 gap-2.5 lg:hidden">
+        <button
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl bg-[#111118] border border-white/[0.09] flex items-center justify-center gap-2 font-mono text-xs text-alabaster cursor-pointer active:scale-[0.98] transition-transform"
+          @click="copyEmail"
+        >
+          <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span>Copy Email</span>
+        </button>
+        <a
+          href="tel:+918217846434"
+          class="px-3.5 py-2.5 rounded-xl bg-[#111118] border border-white/[0.09] flex items-center justify-center gap-2 font-mono text-xs text-emerald-300"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span>Call / WhatsApp</span>
+        </a>
+      </div>
+
+      <!-- Balanced 12-Col Bento Split (Form First on Mobile, 5/7 Split on Desktop) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Left Column on Desktop / Second on Mobile (5 cols): Direct Channels & Social Icons -->
+        <div class="lg:col-span-5 order-2 lg:order-1 space-y-4 sm:space-y-5">
           <!-- Primary Direct Channels -->
-          <div class="obsidian-card rounded-3xl p-6 space-y-4">
+          <div class="obsidian-card rounded-3xl p-5 sm:p-6 space-y-3.5 sm:space-y-4">
             <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 block">Direct Channels</span>
 
             <!-- Email Row -->
-            <div class="p-4 rounded-2xl bg-zinc-950/90 border border-white/[0.07] flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-zinc-950/90 border border-white/[0.07] flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -208,11 +227,11 @@ async function handleInquirySubmit() {
             <!-- Phone / WhatsApp Row -->
             <a
               href="tel:+918217846434"
-              class="p-4 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-emerald-400/40 flex items-center justify-between gap-3 transition-colors group"
+              class="p-3.5 sm:p-4 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-emerald-400/40 flex items-center justify-between gap-3 transition-colors group"
             >
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       stroke-linecap="round"
                       stroke-linejoin="round"
@@ -233,17 +252,17 @@ async function handleInquirySubmit() {
           </div>
 
           <!-- Compact Icon-Led Social Bento Row -->
-          <div class="obsidian-card rounded-3xl p-6 space-y-4">
+          <div class="obsidian-card rounded-3xl p-5 sm:p-6 space-y-3.5 sm:space-y-4">
             <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500 block">Profiles</span>
 
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
               <!-- LinkedIn -->
               <a
                 href="https://www.linkedin.com/in/abhilash-s-b742b4189"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                class="p-3.5 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-sky-400/50 hover:bg-sky-400/10 text-zinc-300 hover:text-sky-300 flex flex-col items-center justify-center gap-2 transition-all"
+                class="p-3 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-sky-400/50 hover:bg-sky-400/10 text-zinc-300 hover:text-sky-300 flex flex-col items-center justify-center gap-1.5 transition-all"
               >
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -259,7 +278,7 @@ async function handleInquirySubmit() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                class="p-3.5 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-white/40 hover:bg-white/10 text-zinc-300 hover:text-white flex flex-col items-center justify-center gap-2 transition-all"
+                class="p-3 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-white/40 hover:bg-white/10 text-zinc-300 hover:text-white flex flex-col items-center justify-center gap-1.5 transition-all"
               >
                 <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path
@@ -277,7 +296,7 @@ async function handleInquirySubmit() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                class="p-3.5 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-pink-400/50 hover:bg-pink-400/10 text-zinc-300 hover:text-pink-300 flex flex-col items-center justify-center gap-2 transition-all"
+                class="p-3 rounded-2xl bg-zinc-950/90 border border-white/[0.07] hover:border-pink-400/50 hover:bg-pink-400/10 text-zinc-300 hover:text-pink-300 flex flex-col items-center justify-center gap-1.5 transition-all"
               >
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="1.8" />
@@ -291,7 +310,7 @@ async function handleInquirySubmit() {
 
           <!-- Availability & Starting Anchor Summary -->
           <div class="rounded-2xl bg-charcoal border border-white/[0.07] p-5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase text-zinc-500">Timezone &amp; Scope</span>
               <span class="font-mono text-[11px] text-amber-400 font-semibold">Starting at just &#8377;10,000</span>
             </div>
@@ -301,16 +320,16 @@ async function handleInquirySubmit() {
           </div>
         </div>
 
-        <!-- Right Column (7 cols): Structured Inquiry Form -->
-        <div class="lg:col-span-7">
-          <form class="obsidian-card rounded-3xl p-6 sm:p-8 space-y-5" @submit.prevent="handleInquirySubmit">
+        <!-- Right Column on Desktop / First on Mobile (7 cols): Structured Inquiry Form -->
+        <div class="lg:col-span-7 order-1 lg:order-2">
+          <form class="obsidian-card rounded-3xl p-5 sm:p-8 space-y-4 sm:space-y-5" @submit.prevent="handleInquirySubmit">
             <input v-model="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
             <!-- Form Title Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.07]">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 sm:pb-4 border-b border-white/[0.07]">
               <div>
-                <h2 class="font-display text-xl font-bold text-alabaster">Send an Inquiry</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Select your plan or service and describe what you are building.</p>
+                <h2 class="font-display text-lg sm:text-xl font-bold text-alabaster">Send an Inquiry</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Select your plan or service and share your brief.</p>
               </div>
               <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300">
                 Direct to Gmail
@@ -321,7 +340,7 @@ async function handleInquirySubmit() {
             <div
               v-if="selectedBanner"
               id="selected-plan-banner"
-              class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3"
+              class="p-3 sm:p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3"
             >
               <div class="text-xs font-mono text-amber-300">
                 Selected: <strong id="selected-plan-text" class="text-alabaster">{{ selectedBanner }}</strong>
@@ -331,37 +350,37 @@ async function handleInquirySubmit() {
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               <div>
-                <label for="sender-name" class="block font-mono text-xs text-zinc-400 mb-2">Your Name</label>
+                <label for="sender-name" class="block font-mono text-xs text-zinc-400 mb-1.5 sm:mb-2">Your Name</label>
                 <input
                   id="sender-name"
                   v-model="senderName"
                   type="text"
                   required
                   placeholder="Alex Rivera"
-                  class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
+                  class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
               <div>
-                <label for="sender-email" class="block font-mono text-xs text-zinc-400 mb-2">Email Address</label>
+                <label for="sender-email" class="block font-mono text-xs text-zinc-400 mb-1.5 sm:mb-2">Email Address</label>
                 <input
                   id="sender-email"
                   v-model="senderEmail"
                   type="email"
                   required
                   placeholder="alex@company.com"
-                  class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
+                  class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label for="inquiry-type" class="block font-mono text-xs text-zinc-400 mb-2">Plan or Service</label>
+              <label for="inquiry-type" class="block font-mono text-xs text-zinc-400 mb-1.5 sm:mb-2">Plan or Service</label>
               <select
                 id="inquiry-type"
                 v-model="inquiryType"
-                class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster focus:outline-none focus:border-amber-500 transition-colors"
+                class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster focus:outline-none focus:border-amber-500 transition-colors"
               >
                 <optgroup label="Website Plans">
                   <option v-for="opt in planOptions" :key="opt.value" :value="opt.value">
@@ -377,14 +396,14 @@ async function handleInquirySubmit() {
             </div>
 
             <div>
-              <label for="inquiry-details" class="block font-mono text-xs text-zinc-400 mb-2">Project Scope or Role Details</label>
+              <label for="inquiry-details" class="block font-mono text-xs text-zinc-400 mb-1.5 sm:mb-2">Project Scope or Role Details</label>
               <textarea
                 id="inquiry-details"
                 v-model="inquiryDetails"
-                rows="5"
+                rows="4"
                 required
                 placeholder="Tell me about your website, UI/UX, logo, or web app requirements..."
-                class="w-full px-4 py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
+                class="w-full px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-zinc-950/90 border border-white/10 text-sm text-alabaster placeholder-zinc-600 focus:outline-none focus:border-amber-500 transition-colors"
               ></textarea>
             </div>
 
@@ -410,12 +429,12 @@ async function handleInquirySubmit() {
               </a>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-white/[0.06]">
-              <span class="font-mono text-xs text-zinc-500">Sent to abhilashmoksha@gmail.com</span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-2 border-t border-white/[0.06]">
+              <span class="font-mono text-[11px] sm:text-xs text-zinc-500 text-center sm:text-left">Sent to abhilashmoksha@gmail.com</span>
               <button
                 type="submit"
                 :disabled="isSubmitting"
-                class="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 font-semibold text-sm transition-colors cursor-pointer"
+                class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed text-zinc-950 font-semibold text-sm transition-colors cursor-pointer"
               >
                 {{ isSubmitting ? 'Sending...' : 'Send Message →' }}
               </button>

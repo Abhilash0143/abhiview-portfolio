@@ -110,11 +110,8 @@ function runTypewriter() {
   typewriterTimer = setTimeout(tick, 1400)
 }
 
-function focusServiceFromHero(idx: number) {
-  activeServiceIdx.value = idx
-  if (typeof document !== 'undefined') {
-    document.getElementById('home-services')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-  }
+function focusServiceFromHero() {
+  emit('navigate', 'services')
 }
 
 onMounted(() => {
@@ -337,7 +334,7 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
             <button
               type="button"
               class="group inline-flex items-center gap-3 text-left font-mono text-base sm:text-xl text-zinc-200 hover:text-amber-300 transition-colors cursor-pointer"
-              @click="focusServiceFromHero(typewriterIdx)"
+              @click="focusServiceFromHero()"
             >
               <span class="text-xs uppercase tracking-widest text-zinc-500 font-semibold">Focus</span>
               <span class="text-amber-400">/</span>
@@ -350,13 +347,13 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
 
           <!-- Primary & Secondary CTAs -->
           <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
-            <a
-              href="#home-plans"
+            <NuxtLink
+              to="/plans"
               class="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors"
             >
               <span>View Plans</span>
               <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </a>
+            </NuxtLink>
 
             <a
               href="#work-showcase"
