@@ -3,9 +3,9 @@ useHead({
   title: 'Compare Plans — Abhilash S.',
 })
 
-const { goToPage, handleChoosePlan } = usePortfolioApp()
+const { goToPage } = usePortfolioApp()
 </script>
 
 <template>
-  <CompareSection @navigate="goToPage" @choose-plan="handleChoosePlan" />
+  <CompareSection @navigate="goToPage" />
 </template>
