@@ -82,49 +82,161 @@ watch(
         >
           Get a Quote
         </NuxtLink>
-        <!-- Mobile Menu Toggle -->
+        <!-- Mobile Menu Toggle: Staggered Kinetic Bars -> Diamond-Core X -->
         <button
           id="mobile-menu-btn"
           type="button"
           :aria-expanded="mobileMenuOpen"
           aria-label="Toggle Menu"
-          class="md:hidden p-2 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300 hover:text-amber-400 transition-colors"
+          :class="[
+            'group md:hidden relative w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 cursor-pointer',
+            mobileMenuOpen
+              ? 'bg-amber-500/12 border-amber-400/50 shadow-[0_0_20px_-4px_rgba(245,158,11,0.45)]'
+              : 'bg-zinc-900/95 border-white/10 hover:border-amber-500/40',
+          ]"
           @click="mobileMenuOpen = !mobileMenuOpen"
         >
-          <svg v-if="!mobileMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
+          <span class="relative w-5 h-4 block" aria-hidden="true">
+            <!-- Line 1: Short, Left-Aligned -> Spirals into Blade A -->
+            <span
+              :class="[
+                'ham-line ham-top',
+                mobileMenuOpen ? 'is-open' : '',
+              ]"
+            ></span>
+
+            <!-- Line 2: Full Width -> Morphs into Glowing Amber Core Diamond -->
+            <span
+              :class="[
+                'ham-line ham-mid',
+                mobileMenuOpen ? 'is-open' : '',
+              ]"
+            ></span>
+
+            <!-- Line 3: Short, Right-Aligned -> Spirals into Blade B -->
+            <span
+              :class="[
+                'ham-line ham-bot',
+                mobileMenuOpen ? 'is-open' : '',
+              ]"
+            ></span>
+          </span>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div
-      v-show="mobileMenuOpen"
-      id="mobile-nav-menu"
-      class="md:hidden border-t border-white/[0.06] bg-[#0A0A0C]/98 backdrop-blur-lg px-5 py-4 space-y-1.5"
+    <Transition
+      enter-active-class="transition-all duration-300 ease-out"
+      enter-from-class="opacity-0 -translate-y-2"
+      enter-to-class="opacity-100 translate-y-0"
+      leave-active-class="transition-all duration-200 ease-in"
+      leave-from-class="opacity-100 translate-y-0"
+      leave-to-class="opacity-0 -translate-y-2"
     >
-      <NuxtLink
-        v-for="item in navItems"
-        :key="item.id"
-        :to="item.to"
-        :data-nav="item.id"
-        :class="['nav-pill block px-4 py-2.5 rounded-xl text-sm text-zinc-300', { active: activePage === item.id }]"
-        @click="mobileMenuOpen = false"
+      <div
+        v-show="mobileMenuOpen"
+        id="mobile-nav-menu"
+        class="md:hidden border-t border-white/[0.06] bg-[#0A0A0C]/98 backdrop-blur-lg px-5 py-4 space-y-1.5"
       >
-        {{ item.label }}
-      </NuxtLink>
-      <a
-        href="https://github.com/Abhilash0143"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block px-4 py-2.5 rounded-xl text-sm font-mono text-zinc-400 hover:text-amber-400 border-t border-white/[0.06] mt-2 pt-3"
-      >
-        GitHub (Abhilash0143) &nearr;
-      </a>
-    </div>
+        <NuxtLink
+          v-for="(item, idx) in navItems"
+          :key="item.id"
+          :to="item.to"
+          :data-nav="item.id"
+          :style="mobileMenuOpen ? { transitionDelay: `${idx * 35}ms` } : undefined"
+          :class="[
+            'nav-pill block px-4 py-2.5 rounded-xl text-sm text-zinc-300 transition-all',
+            { active: activePage === item.id },
+          ]"
+          @click="mobileMenuOpen = false"
+        >
+          {{ item.label }}
+        </NuxtLink>
+        <a
+          href="https://github.com/Abhilash0143"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block px-4 py-2.5 rounded-xl text-sm font-mono text-zinc-400 hover:text-amber-400 border-t border-white/[0.06] mt-2 pt-3"
+        >
+          GitHub (Abhilash0143) &nearr;
+        </a>
+      </div>
+    </Transition>
   </header>
 </template>
+
+<style scoped>
+.ham-line {
+  position: absolute;
+  height: 2px;
+  border-radius: 9999px;
+  transition:
+    top 0.42s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    bottom 0.42s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    left 0.36s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    right 0.36s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    width 0.38s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    height 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.48s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* 1st line: short, left-aligned */
+.ham-top {
+  top: 0;
+  left: 0;
+  width: 56%;
+  background-color: #f59e0b;
+}
+
+.group:hover .ham-top:not(.is-open) {
+  width: 72%;
+}
+
+.ham-top.is-open {
+  top: 7px;
+  width: 100%;
+  background-color: #f8fafc;
+  transform: rotate(135deg);
+}
+
+/* 2nd line: full width -> morphs into glowing center pivot diamond */
+.ham-mid {
+  top: 7px;
+  left: 0;
+  width: 100%;
+  background-color: #f8fafc;
+}
+
+.ham-mid.is-open {
+  top: 5px;
+  left: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background-color: #fbbf24;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.9);
+  transform: rotate(225deg) scale(1);
+}
+
+/* 3rd line: short, right-aligned */
+.ham-bot {
+  bottom: 0;
+  right: 0;
+  width: 56%;
+  background-color: #f59e0b;
+}
+
+.group:hover .ham-bot:not(.is-open) {
+  width: 72%;
+}
+
+.ham-bot.is-open {
+  bottom: 7px;
+  width: 100%;
+  background-color: #f8fafc;
+  transform: rotate(-135deg);
+}
+</style>
