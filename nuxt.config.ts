@@ -2,8 +2,15 @@
 
 export default defineNuxtConfig({
 
-  compatibilityDate: '2024-11-01',
+  compatibilityDate: '2025-07-17',
   devtools: { enabled: false },
+  nitro: {
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
+  },
   modules: ['@nuxtjs/tailwindcss', 'nuxt-primevue', '@pinia/nuxt'],
   runtimeConfig: {
     public: {
