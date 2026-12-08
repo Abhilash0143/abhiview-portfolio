@@ -24,8 +24,18 @@ export default defineNuxtConfig({
         class: 'scroll-smooth dark',
       },
       title: 'abhiview — Abhilash S. | Full-Stack Engineer & Designer',
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
+        { name: 'theme-color', content: '#0A0A0C' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'ABHIVIEW' },
+      ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/logos/abhiview-mark.png' },
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/png', href: '/logos/abhiview-app-icon.png' },
+        { rel: 'apple-touch-icon', sizes: '512x512', href: '/logos/abhiview-app-icon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         {

@@ -32,6 +32,15 @@ body {
   color: #F8FAFC;
   font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (display-mode: fullscreen), (display-mode: standalone) {
+  header.sticky {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
 }
 
 /* Subtle Architectural Grain & Grid */

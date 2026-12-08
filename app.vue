@@ -8,6 +8,7 @@ const { toastMessage, toastVisible } = usePortfolioApp()
 
 <template>
   <div class="min-h-screen flex flex-col bg-obsidian text-alabaster relative overflow-x-clip">
+    <PwaSplashIntro />
     <KineticBackdrop />
 
     <SiteHeader />

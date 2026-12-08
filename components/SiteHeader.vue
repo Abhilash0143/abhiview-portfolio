@@ -38,7 +38,7 @@ watch(
     <div class="w-full max-w-[78rem] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <NuxtLink to="/" class="flex items-center group shrink-0">
         <img
-          src="/logos/abhiview-logo.png"
+          src="/logos/abhiview-mark.png"
           alt="abhiview — Abhilash S."
           class="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
         />
