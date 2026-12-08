@@ -1,0 +1,192 @@
+:root {
+  --bg-obsidian: #0A0A0C;
+  --accent-amber: #F59E0B;
+  --accent-cyan: #38BDF8;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1800px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 19.5px;
+  }
+}
+
+body {
+  background-color: #0A0A0C;
+  color: #F8FAFC;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: clip;
+}
+
+/* Subtle Architectural Grain & Grid */
+.editorial-grid {
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+/* Glass Card Surface */
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(20, 20, 25, 0.85), rgba(12, 12, 16, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.obsidian-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.38);
+  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(245, 158, 11, 0.14);
+}
+
+/* Portrait Frame Glow */
+.portrait-ring {
+  background: conic-gradient(from 140deg at 50% 50%, #F59E0B 0deg, rgba(245, 158, 11, 0.12) 120deg, #38BDF8 240deg, #F59E0B 360deg);
+}
+
+/* Checkpoint Pulse */
+.milestone-dot {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.milestone-dot.active {
+  background-color: #F59E0B;
+  border-color: #FDE68A;
+  box-shadow: 0 0 18px 4px rgba(245, 158, 11, 0.55);
+  transform: scale(1.25);
+}
+
+/* Multi-Page View Transition */
+.page-view {
+  animation: pageReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Navigation Pill States */
+.nav-pill {
+  position: relative;
+  transition: all 0.25s ease;
+}
+.nav-pill.active {
+  color: #09090B;
+  background-color: #F59E0B;
+  font-weight: 600;
+  box-shadow: 0 0 20px -4px rgba(245, 158, 11, 0.55);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.5);
+}
+
+/* Interactive Hero Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSlowReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatSlowReverse 6.5s ease-in-out infinite;
+}
+
+.animate-gradient-text {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 28s linear infinite;
+}
+
+.hero-tilt-stage {
+  perspective: 1100px;
+}
+
+.hero-tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+@keyframes serviceProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-service-progress {
+  transform-origin: left center;
+  animation: serviceProgress 2.6s linear forwards;
+}
