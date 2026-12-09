@@ -56,7 +56,7 @@ const serviceOnlyOptions = [
 ]
 
 async function copyEmail() {
-  const email = 'abhilashmoksha@gmail.com'
+  const email = 'abhilash@abhiview.in'
   try {
     await navigator.clipboard.writeText(email)
   } catch {
@@ -83,7 +83,7 @@ async function handleInquirySubmit() {
   const subject = `Portfolio Inquiry (${inquiryType.value}) from ${name}`
 
   const bodyFallback = `Name: ${name}\nEmail: ${email}\nPlan/Service: ${inquiryType.value}\n\nDetails:\n${details}`
-  const mailtoUrl = `mailto:abhilashmoksha@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyFallback)}`
+  const mailtoUrl = `mailto:abhilash@abhiview.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyFallback)}`
 
   const config = useRuntimeConfig()
   const accessKey = String(config.public.web3formsKey || '').trim()
@@ -127,7 +127,7 @@ async function handleInquirySubmit() {
       inquiryDetails.value = ''
       submitStatus.value = {
         kind: 'success',
-        text: 'Message sent to abhilashmoksha@gmail.com! I will reply within 24 hours.',
+        text: 'Message sent to abhilash@abhiview.in! I will reply within 24 hours.',
       }
       emit('toast', 'Message sent to your inbox!')
     } else {
@@ -210,8 +210,8 @@ async function handleInquirySubmit() {
                 </div>
                 <div class="min-w-0">
                   <span class="font-mono text-[10px] uppercase text-zinc-500 block">Email</span>
-                  <a href="mailto:abhilashmoksha@gmail.com" class="font-mono text-xs sm:text-sm text-alabaster hover:text-amber-400 transition-colors block truncate">
-                    abhilashmoksha@gmail.com
+                  <a href="mailto:abhilash@abhiview.in" class="font-mono text-xs sm:text-sm text-alabaster hover:text-amber-400 transition-colors block truncate">
+                    abhilash@abhiview.in
                   </a>
                 </div>
               </div>
@@ -332,7 +332,7 @@ async function handleInquirySubmit() {
                 <p class="text-xs text-zinc-400 mt-0.5">Select your plan or service and share your brief.</p>
               </div>
               <span class="font-mono text-[10px] px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-zinc-300">
-                Direct to Gmail
+                Direct to Inbox
               </span>
             </div>
 
@@ -430,7 +430,7 @@ async function handleInquirySubmit() {
             </div>
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-2 border-t border-white/[0.06]">
-              <span class="font-mono text-[11px] sm:text-xs text-zinc-500 text-center sm:text-left">Sent to abhilashmoksha@gmail.com</span>
+              <span class="font-mono text-[11px] sm:text-xs text-zinc-500 text-center sm:text-left">Sent to abhilash@abhiview.in</span>
               <button
                 type="submit"
                 :disabled="isSubmitting"

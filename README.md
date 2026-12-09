@@ -9,7 +9,7 @@
   <p>
     <a href="https://github.com/Abhilash0143/abhiview-portfolio">Repository</a> &bull;
     <a href="https://www.linkedin.com/in/abhilash-s-b742b4189">LinkedIn</a> &bull;
-    <a href="mailto:abhilashmoksha@gmail.com">Email</a>
+    <a href="mailto:abhilash@abhiview.in">Email</a>
   </p>
 </div>
 

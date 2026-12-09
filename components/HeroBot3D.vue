@@ -3,14 +3,18 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import type * as ThreeNS from 'three'
 
 type ScreenMode = 'code' | 'ui' | 'brand'
+type BotActionMode = 'idle' | 'jumpGreet' | 'wave' | 'spinJump' | 'turboCode' | 'wink'
 
 const mountRef = ref<HTMLElement | null>(null)
 const isDragging = ref(false)
 const webglReady = ref(false)
-const isGreeting = ref(false)
+const activeMode = ref<BotActionMode>('idle')
+const speechText = ref('')
 
 let cleanupFn: (() => void) | null = null
-let greetTimer: ReturnType<typeof setTimeout> | null = null
+let startupTimer: ReturnType<typeof setTimeout> | null = null
+let actionResetTimer: ReturnType<typeof setTimeout> | null = null
+let triggerInteractionFn: (() => void) | null = null
 
 onMounted(async () => {
   const container = mountRef.value
@@ -325,7 +329,7 @@ onMounted(async () => {
   rearEmblem.position.set(0, 0.37, -0.018)
   lidPivot.add(rearEmblem)
 
-  function drawBotFace(lookX: number, lookY: number, blinkProgress: number, greetFactor: number) {
+  function drawBotFace(lookX: number, lookY: number, blinkProgress: number, mode: BotActionMode, t: number) {
     fCtx.fillStyle = '#07080C'
     fCtx.fillRect(0, 0, 256, 160)
 
@@ -333,21 +337,98 @@ onMounted(async () => {
     const gy = lookY * 9
     const eyeY = 74 + gy
 
-    fCtx.fillStyle = '#F59E0B'
-    fCtx.strokeStyle = '#F59E0B'
     fCtx.lineCap = 'round'
 
-    if (greetFactor > 0.35) {
+    if (mode === 'spinJump') {
+      // Sparkling star-burst eyes in radiant gold
+      fCtx.fillStyle = '#FCD34D'
+      ;[82 + gx, 174 + gx].forEach((cx) => {
+        fCtx.save()
+        fCtx.translate(cx, eyeY)
+        fCtx.rotate(t * 4)
+        for (let i = 0; i < 4; i++) {
+          fCtx.rotate(Math.PI / 2)
+          fCtx.beginPath()
+          fCtx.moveTo(0, -24)
+          fCtx.quadraticCurveTo(6, -6, 22, 0)
+          fCtx.quadraticCurveTo(6, 6, 0, 24)
+          fCtx.quadraticCurveTo(-6, 6, -22, 0)
+          fCtx.quadraticCurveTo(-6, -6, 0, -24)
+          fCtx.fill()
+        }
+        fCtx.restore()
+      })
+      fCtx.strokeStyle = '#FCD34D'
+      fCtx.lineWidth = 8
+      fCtx.beginPath()
+      fCtx.arc(128 + gx * 0.7, 108 + gy * 0.5, 26, Math.PI * 0.14, Math.PI * 0.86)
+      fCtx.stroke()
+    } else if (mode === 'turboCode') {
+      // Hyper-focused emerald > < visor eyes
+      fCtx.strokeStyle = '#34D399'
+      fCtx.lineWidth = 10
+      fCtx.lineJoin = 'round'
+      fCtx.beginPath()
+      fCtx.moveTo(64 + gx, eyeY - 18)
+      fCtx.lineTo(96 + gx, eyeY)
+      fCtx.lineTo(64 + gx, eyeY + 18)
+      fCtx.moveTo(192 + gx, eyeY - 18)
+      fCtx.lineTo(160 + gx, eyeY)
+      fCtx.lineTo(192 + gx, eyeY + 18)
+      fCtx.stroke()
+
+      fCtx.lineWidth = 6
+      fCtx.beginPath()
+      fCtx.moveTo(106 + gx * 0.7, 114 + gy * 0.5)
+      fCtx.lineTo(150 + gx * 0.7, 114 + gy * 0.5)
+      fCtx.stroke()
+    } else if (mode === 'wink') {
+      // Cheeky cyan wink: left eye open glow, right eye cheeky arc + smirk
+      fCtx.fillStyle = '#38BDF8'
+      fCtx.beginPath()
+      fCtx.roundRect(82 + gx - 17, eyeY - 24, 34, 48, 17)
+      fCtx.fill()
+      fCtx.fillStyle = '#E0F2FE'
+      fCtx.beginPath()
+      fCtx.arc(76 + gx, eyeY - 10, 5, 0, Math.PI * 2)
+      fCtx.fill()
+
+      fCtx.strokeStyle = '#38BDF8'
+      fCtx.lineWidth = 10
+      fCtx.beginPath()
+      fCtx.arc(174 + gx, eyeY + 6, 20, Math.PI * 1.18, Math.PI * 1.82)
+      fCtx.stroke()
+
+      fCtx.lineWidth = 7
+      fCtx.beginPath()
+      fCtx.arc(132 + gx * 0.7, 108 + gy * 0.5, 24, Math.PI * 0.12, Math.PI * 0.74)
+      fCtx.stroke()
+    } else if (mode === 'jumpGreet' || mode === 'wave') {
+      // Joyful curved ^ ^ eyes
+      fCtx.fillStyle = '#F59E0B'
+      fCtx.strokeStyle = '#F59E0B'
       fCtx.lineWidth = 11
       ;[82 + gx, 174 + gx].forEach((cx) => {
         fCtx.beginPath()
         fCtx.arc(cx, eyeY + 8, 22, Math.PI * 1.15, Math.PI * 1.85)
         fCtx.stroke()
       })
+      fCtx.lineWidth = 8
+      fCtx.beginPath()
+      fCtx.arc(128 + gx * 0.7, 108 + gy * 0.5, 26, Math.PI * 0.16, Math.PI * 0.84)
+      fCtx.stroke()
     } else if (blinkProgress > 0.5) {
+      fCtx.fillStyle = '#F59E0B'
+      fCtx.strokeStyle = '#F59E0B'
       fCtx.fillRect(62 + gx, eyeY - 3, 40, 6)
       fCtx.fillRect(154 + gx, eyeY - 3, 40, 6)
+      fCtx.lineWidth = 6
+      fCtx.beginPath()
+      fCtx.arc(128 + gx * 0.7, 108 + gy * 0.5, 22, Math.PI * 0.16, Math.PI * 0.84)
+      fCtx.stroke()
     } else {
+      fCtx.fillStyle = '#F59E0B'
+      fCtx.strokeStyle = '#F59E0B'
       ;[82 + gx, 174 + gx].forEach((cx) => {
         fCtx.beginPath()
         fCtx.roundRect(cx - 17, eyeY - 24, 34, 48, 17)
@@ -358,13 +439,12 @@ onMounted(async () => {
       fCtx.arc(76 + gx, eyeY - 10, 5, 0, Math.PI * 2)
       fCtx.arc(168 + gx, eyeY - 10, 5, 0, Math.PI * 2)
       fCtx.fill()
-    }
 
-    fCtx.strokeStyle = '#F59E0B'
-    fCtx.lineWidth = greetFactor > 0.35 ? 8 : 6
-    fCtx.beginPath()
-    fCtx.arc(128 + gx * 0.7, 108 + gy * 0.5, greetFactor > 0.35 ? 26 : 22, Math.PI * 0.16, Math.PI * 0.84)
-    fCtx.stroke()
+      fCtx.lineWidth = 6
+      fCtx.beginPath()
+      fCtx.arc(128 + gx * 0.7, 108 + gy * 0.5, 22, Math.PI * 0.16, Math.PI * 0.84)
+      fCtx.stroke()
+    }
 
     faceTexture.needsUpdate = true
   }
@@ -479,7 +559,7 @@ onMounted(async () => {
     screenTexture.needsUpdate = true
   }
 
-  // Interactive Pointer, Orbit & Stand-Up Greeting State
+  // Interactive Pointer, Orbit & Multi-Action Animation State
   let targetMouseX = 0
   let targetMouseY = 0
   let orbitRotY = -0.14
@@ -488,17 +568,62 @@ onMounted(async () => {
   let dragStartY = 0
   let draggedDistance = 0
   let standAmount = 0
+  let jumpAmount = 0
+  let spinAmount = 0
+  let turboAmount = 0
+  let winkAmount = 0
   let blinkTimer = 0
+  let modeElapsed = 0
+  let prevAnimTime = 0
+  let clickIndex = -1
 
-  function triggerGreeting() {
-    isGreeting.value = !isGreeting.value
-    if (greetTimer) clearTimeout(greetTimer)
-    if (isGreeting.value) {
-      greetTimer = setTimeout(() => {
-        isGreeting.value = false
-      }, 4800)
+  const baseBotY = botGroup.position.y
+  const baseBotRotY = botGroup.rotation.y
+  const baseUpperBodyZ = upperBodyGroup.rotation.z
+
+  const clickSequence: Array<{ mode: Exclude<BotActionMode, 'idle' | 'jumpGreet'>; text: string; duration: number }> = [
+    { mode: 'wave', text: 'Hey there! Welcome to AbhiView.', duration: 3600 },
+    { mode: 'spinJump', text: 'Woohoo! Ready to build something bold?', duration: 3000 },
+    { mode: 'turboCode', text: 'Hyper-focus mode: shipping clean code!', duration: 3600 },
+    { mode: 'wink', text: 'Got an idea? Let’s turn it into reality.', duration: 3600 },
+  ]
+
+  function activateMode(mode: BotActionMode, text: string, durationMs: number) {
+    if (actionResetTimer) clearTimeout(actionResetTimer)
+    activeMode.value = mode
+    speechText.value = text
+    modeElapsed = 0
+
+    if (mode !== 'idle') {
+      actionResetTimer = setTimeout(() => {
+        activeMode.value = 'idle'
+        speechText.value = ''
+      }, durationMs)
     }
   }
+
+  function triggerNextInteraction() {
+    if (startupTimer) {
+      clearTimeout(startupTimer)
+      startupTimer = null
+    }
+    clickIndex = (clickIndex + 1) % clickSequence.length
+    const next = clickSequence[clickIndex]!
+    activateMode(next.mode, next.text, next.duration)
+  }
+
+  triggerInteractionFn = triggerNextInteraction
+
+  // Sync startup jump-and-greet with PwaSplashIntro so it happens right after splash fades out
+  const hasSplashOverlay =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    !sessionStorage.getItem('abhiview_intro_seen')
+
+  startupTimer = setTimeout(() => {
+    startupTimer = null
+    activateMode('jumpGreet', 'Hi, what can I do for you?', 3400)
+  }, hasSplashOverlay ? 1750 : 480)
 
   const onPointerMoveWindow = (e: MouseEvent) => {
     const rect = container.getBoundingClientRect()
@@ -527,7 +652,7 @@ onMounted(async () => {
 
   const onPointerUpWindow = () => {
     if (isDragging.value && draggedDistance < 8) {
-      triggerGreeting()
+      triggerNextInteraction()
     }
     isDragging.value = false
   }
@@ -556,6 +681,11 @@ onMounted(async () => {
   function animate() {
     animId = requestAnimationFrame(animate)
     const t = (performance.now() - startTime) / 1000
+    const dt = Math.min(0.05, Math.max(0.001, t - prevAnimTime))
+    prevAnimTime = t
+    modeElapsed += dt
+
+    const mode = activeMode.value
 
     if (!isDragging.value) {
       stageRoot.rotation.y += (orbitRotY - stageRoot.rotation.y) * 0.09
@@ -565,43 +695,130 @@ onMounted(async () => {
       stageRoot.rotation.x = orbitRotX
     }
 
-    // Smoothly interpolate seated (0) <-> standing (1)
-    const standTarget = isGreeting.value ? 1 : 0
-    standAmount += (standTarget - standAmount) * 0.1
+    // Blend posture weights smoothly per mode
+    const standTarget = mode === 'wave' || mode === 'spinJump' || (mode === 'jumpGreet' && modeElapsed < 2.2) ? 1 : 0
+    standAmount += (standTarget - standAmount) * 0.11
+
+    const jumpTarget = mode === 'jumpGreet' || mode === 'spinJump' ? 1 : 0
+    jumpAmount += (jumpTarget - jumpAmount) * 0.14
+
+    const spinTarget = mode === 'spinJump' ? 1 : 0
+    spinAmount += (spinTarget - spinAmount) * 0.12
+
+    const turboTarget = mode === 'turboCode' ? 1 : 0
+    turboAmount += (turboTarget - turboAmount) * 0.14
+
+    const winkTarget = mode === 'wink' ? 1 : 0
+    winkAmount += (winkTarget - winkAmount) * 0.14
+
+    // Parabolic hop arcs during startup jumpGreet or spinJump
+    let hopArc = 0
+    if (mode === 'jumpGreet') {
+      if (modeElapsed < 0.72) {
+        hopArc = Math.sin((modeElapsed / 0.72) * Math.PI) * 0.42
+      } else if (modeElapsed < 1.38) {
+        hopArc = Math.sin(((modeElapsed - 0.72) / 0.66) * Math.PI) * 0.24
+      }
+    } else if (mode === 'spinJump') {
+      if (modeElapsed < 0.95) {
+        hopArc = Math.sin((modeElapsed / 0.95) * Math.PI) * 0.48
+      }
+    }
+
+    botGroup.position.y = baseBotY + hopArc
+
+    // 360° celebratory spin during spinJump, returning cleanly to baseBotRotY
+    const targetRotY =
+      mode === 'spinJump'
+        ? baseBotRotY + Math.min(1, modeElapsed / 0.9) * Math.PI * 2
+        : mode === 'wink'
+          ? baseBotRotY - 0.18
+          : baseBotRotY
+    botGroup.rotation.y += (targetRotY - botGroup.rotation.y) * 0.14
 
     // Extend standing legs & lift upper body seamlessly
     leftLegPivot.scale.y = 0.05 + standAmount * 0.95
     rightLegPivot.scale.y = 0.05 + standAmount * 0.95
-    upperBodyGroup.position.y = standAmount * 0.35
+    upperBodyGroup.position.y = standAmount * 0.35 - turboAmount * 0.05
+    upperBodyGroup.rotation.x = turboAmount * 0.22 - jumpAmount * 0.06
+    upperBodyGroup.rotation.z += ((winkAmount * -0.09 + baseUpperBodyZ) - upperBodyGroup.rotation.z) * 0.14
 
     // Rotate feet subtly down/flat when standing vs seated
     leftFoot.position.z = 0.1 - standAmount * 0.05
     rightFoot.position.z = 0.1 - standAmount * 0.05
 
     // Subtle idle breathing
-    torso.scale.y = 1 + Math.sin(t * 2.2) * 0.015
-    headGroup.position.y = 1.24 + Math.sin(t * 2.2) * 0.018
+    torso.scale.y = 1 + Math.sin(t * (2.2 + turboAmount * 5)) * 0.015
+    headGroup.position.y = 1.24 + Math.sin(t * (2.2 + turboAmount * 5)) * 0.018
 
-    // Look toward pointer; when standing, look warmly toward user with joyful tilt
-    const lookY = isGreeting.value ? targetMouseX * 0.25 : targetMouseX * 0.38
-    const lookX = isGreeting.value ? targetMouseY * 0.15 - 0.06 : targetMouseY * 0.2
+    // Dynamic head tracking & mode expressions
+    const lookY =
+      mode !== 'idle'
+        ? targetMouseX * 0.22 + winkAmount * -0.22
+        : targetMouseX * 0.38
+    const lookX =
+      mode === 'turboCode'
+        ? 0.22
+        : mode !== 'idle'
+          ? targetMouseY * 0.14 - 0.08
+          : targetMouseY * 0.2
     headGroup.rotation.y += (lookY - headGroup.rotation.y) * 0.12
     headGroup.rotation.x += (lookX - headGroup.rotation.x) * 0.12
-    headGroup.rotation.z = Math.sin(t * 1.4) * 0.025 + standAmount * Math.sin(t * 6) * 0.045
+    headGroup.rotation.z =
+      Math.sin(t * 1.4) * 0.025 +
+      standAmount * Math.sin(t * 6) * 0.045 +
+      winkAmount * 0.14 +
+      turboAmount * Math.sin(t * 14) * 0.025
 
-    // Left Arm: raises UP and OUT to wave when standing; rests nicely when typing
-    leftArmRoot.rotation.z = standAmount * (-2.3 + Math.sin(t * 10.5) * 0.32)
-    leftArmRoot.rotation.x = standAmount * -0.45
+    // Arm choreography per mode
+    if (turboAmount > 0.2) {
+      // Rapid dual-arm coding flurry at the laptop
+      leftArmRoot.rotation.z = 0.15 + Math.sin(t * 28) * 0.08
+      leftArmRoot.rotation.x = -0.35 + Math.sin(t * 24) * 0.28
+      rightArmRoot.rotation.z = -0.15 - Math.sin(t * 28) * 0.08
+      rightArmRoot.rotation.x = -0.35 + Math.cos(t * 26) * 0.28
+    } else if (spinAmount > 0.2) {
+      // Both arms raised heroically during spin jump
+      leftArmRoot.rotation.z = -2.45 + Math.sin(t * 12) * 0.15
+      leftArmRoot.rotation.x = -0.2
+      rightArmRoot.rotation.z = 2.45 - Math.sin(t * 12) * 0.15
+      rightArmRoot.rotation.x = -0.2
+    } else if (winkAmount > 0.2) {
+      // Right hand cheeky salute / wave while seated
+      leftArmRoot.rotation.z = 0.08
+      leftArmRoot.rotation.x = Math.sin(t * 4) * 0.04
+      rightArmRoot.rotation.z = 1.95 + Math.sin(t * 8) * 0.16
+      rightArmRoot.rotation.x = -0.55
+    } else {
+      // jumpGreet & wave & seated typing
+      const waveSwing = mode === 'jumpGreet' || mode === 'wave' ? Math.sin(t * 11) * 0.34 : 0
+      leftArmRoot.rotation.z = standAmount * (-2.3 + waveSwing)
+      leftArmRoot.rotation.x = standAmount * -0.45
 
-    // Right Arm: types when seated; drops cleanly down to side when standing
-    rightArmRoot.rotation.x = (1 - standAmount) * Math.sin(t * 9) * 0.03 + standAmount * 0.22
-    rightArmRoot.rotation.z = standAmount * 0.14
+      rightArmRoot.rotation.x = (1 - standAmount) * Math.sin(t * 9) * 0.03 + standAmount * (mode === 'jumpGreet' ? -0.5 : 0.22)
+      rightArmRoot.rotation.z = standAmount * (mode === 'jumpGreet' ? 1.55 : 0.14)
+    }
+
+    // Antenna LED pulse accent by active mode
+    const antennaColor =
+      mode === 'turboCode'
+        ? 0x34d399
+        : mode === 'wink'
+          ? 0x38bdf8
+          : mode === 'spinJump'
+            ? 0xfcd34d
+            : mode === 'jumpGreet' || mode === 'wave'
+              ? 0xf59e0b
+              : 0x38bdf8
+    skyEmissiveMat.color.setHex(antennaColor)
+    skyEmissiveMat.emissive.setHex(antennaColor)
+    skyEmissiveMat.emissiveIntensity = mode === 'idle' ? 0.9 : 1.35 + Math.sin(t * 8) * 0.35
 
     blinkTimer += 0.016
     const blinkProg = blinkTimer % 4.4 > 4.26 ? 1 : 0
 
     if (t - lastFaceDraw > 0.045) {
-      drawBotFace(targetMouseX, targetMouseY, blinkProg, standAmount)
+      drawBotFace(targetMouseX, targetMouseY, blinkProg, mode, t)
       lastFaceDraw = t
     }
 
@@ -613,7 +830,7 @@ onMounted(async () => {
     renderer.render(scene, camera)
   }
 
-  drawBotFace(0, 0, 0, 0)
+  drawBotFace(0, 0, 0, 'idle', 0)
   drawLaptopScreen(0)
   animate()
   webglReady.value = true
@@ -624,7 +841,9 @@ onMounted(async () => {
     domEl.removeEventListener('pointerdown', onPointerDownCanvas)
     window.removeEventListener('mousemove', onPointerMoveWindow)
     window.removeEventListener('pointerup', onPointerUpWindow)
-    if (greetTimer) clearTimeout(greetTimer)
+    if (startupTimer) clearTimeout(startupTimer)
+    if (actionResetTimer) clearTimeout(actionResetTimer)
+    triggerInteractionFn = null
     faceTexture.dispose()
     screenTexture.dispose()
     renderer.dispose()
@@ -657,11 +876,11 @@ onBeforeUnmount(() => {
       leave-to-class="opacity-0 translate-y-1 scale-95"
     >
       <div
-        v-if="isGreeting"
+        v-if="speechText"
         class="pointer-events-none absolute top-2 sm:top-4 right-2 sm:right-4 z-20 px-4 py-2.5 rounded-2xl rounded-bl-sm bg-[#121218]/95 border border-amber-500/45 shadow-[0_12px_30px_-8px_rgba(245,158,11,0.35)] backdrop-blur-md"
       >
         <p class="font-display text-xs sm:text-sm font-semibold text-alabaster whitespace-nowrap">
-          Hi, what can I do for you?
+          {{ speechText }}
         </p>
       </div>
     </Transition>
@@ -673,8 +892,8 @@ onBeforeUnmount(() => {
       :class="isDragging ? 'cursor-grabbing' : 'cursor-pointer'"
       role="button"
       tabindex="0"
-      aria-label="Interactive 3D robot companion. Click to greet or drag to rotate."
-      @keydown.enter.space.prevent="isGreeting = !isGreeting"
+      aria-label="Interactive 3D robot companion. Click to cycle reactions or drag to rotate."
+      @keydown.enter.space.prevent="triggerInteractionFn?.()"
     >
       <Transition
         leave-active-class="transition-opacity duration-300 ease-out"

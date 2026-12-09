@@ -43,9 +43,9 @@ const footerLinks: { id: PageId; label: string; to: string }[] = [
           <div class="flex flex-wrap items-center gap-3">
             <!-- Mail -->
             <a
-              href="mailto:abhilashmoksha@gmail.com"
-              aria-label="Email abhilashmoksha@gmail.com"
-              title="abhilashmoksha@gmail.com"
+              href="mailto:abhilash@abhiview.in"
+              aria-label="Email abhilash@abhiview.in"
+              title="abhilash@abhiview.in"
               class="w-11 h-11 rounded-xl bg-zinc-900/90 border border-white/[0.08] hover:border-amber-500/50 hover:bg-amber-500/10 text-zinc-300 hover:text-amber-400 flex items-center justify-center transition-all hover:-translate-y-0.5"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
