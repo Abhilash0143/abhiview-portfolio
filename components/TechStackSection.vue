@@ -145,20 +145,20 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <section id="home-stack" class="py-16 sm:py-20 border-b border-white/[0.06] overflow-hidden">
+  <section id="home-stack" class="py-10 sm:py-14 border-b border-white/[0.06] overflow-hidden">
     <!-- Minimal Centered Header -->
-    <div class="text-center max-w-xl mx-auto space-y-2 mb-12 sm:mb-14">
+    <div class="text-center max-w-xl mx-auto space-y-1.5 mb-8 sm:mb-10">
       <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber-400 block">
-        Core Toolkit
+        01 / Core Toolkit
       </span>
-      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-alabaster">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-alabaster">
         Focused stack. Built to ship.
       </h2>
     </div>
 
     <!-- Undulating Magnetic Constellation (Zero Boxes, Zero Filters) -->
     <div
-      class="relative py-8 sm:py-12"
+      class="relative py-5 sm:py-8"
       @mouseleave="resumeCycle"
     >
       <!-- Subtle Horizontal Constellation Hairline Behind Nodes -->
@@ -173,7 +173,7 @@ onUnmounted(() => {
       ></div>
 
       <!-- Staggered Floating Logo Medallions -->
-      <div class="relative flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-5 gap-y-6 lg:gap-2 px-2 sm:px-4">
+      <div class="relative flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-4 gap-y-4 sm:gap-x-5 sm:gap-y-5 lg:gap-2 px-2 sm:px-4">
         <button
           v-for="(item, idx) in focusedStack"
           :key="item.id"

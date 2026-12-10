@@ -161,13 +161,10 @@ const workflowSteps = [
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 lg:self-end shrink-0">
-          <span class="px-3.5 py-2.5 rounded-xl sm:rounded-full bg-amber-500/10 border border-amber-500/35 font-mono text-[11px] sm:text-xs text-amber-300 font-semibold text-center">
-            From &#8377;10,000
-          </span>
+        <div class="flex items-center lg:self-end shrink-0">
           <button
             type="button"
-            class="px-3.5 py-2.5 rounded-xl sm:rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-[11px] sm:text-xs text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer text-center"
+            class="px-4 py-2.5 rounded-xl sm:rounded-full bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-xs text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer text-center"
             @click="emit('navigate', 'plans')"
           >
             View Plans &rarr;

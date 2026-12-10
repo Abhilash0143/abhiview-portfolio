@@ -312,7 +312,7 @@ async function handleInquirySubmit() {
           <div class="rounded-2xl bg-charcoal border border-white/[0.07] p-5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="font-mono text-[10px] uppercase text-zinc-500">Timezone &amp; Scope</span>
-              <span class="font-mono text-[11px] text-amber-400 font-semibold">Starting at just &#8377;10,000</span>
+              <span class="font-mono text-[11px] text-amber-400 font-semibold">Custom Scoped Quotes</span>
             </div>
             <p class="text-xs text-zinc-400 leading-relaxed">
               Based in Bengaluru (IST) and collaborating cleanly with teams across IST, GMT, and EST.

@@ -238,6 +238,8 @@ const CASE_STUDIES: Record<ProjectKey, CaseStudyData> = {
     role: 'Software Engineer Intern (Mar – Jun 2026)',
     context: 'Bluemoon Innovations • Manufacturing ERP (NDA)',
     status: 'Production Floor Live',
+    liveLabel: 'Private Manufacturing ERP • NDA',
+    snapshotImage: '/projects/ausum-site.jpg',
     stats: [
       { value: '30%', label: 'Production Boost' },
       { value: '20%', label: 'Fewer Audit Errors' },
@@ -787,10 +789,11 @@ const nextKey = computed(() => ORDERED_KEYS[(currentIndex.value + 1) % ORDERED_K
               </a>
             </div>
 
-            <a
-              :href="study.liveUrl"
-              target="_blank"
-              rel="noopener noreferrer"
+            <component
+              :is="study.liveUrl ? 'a' : 'div'"
+              :href="study.liveUrl || undefined"
+              :target="study.liveUrl ? '_blank' : undefined"
+              :rel="study.liveUrl ? 'noopener noreferrer' : undefined"
               class="group block relative w-full aspect-[16/10] min-h-[260px] max-h-[540px] bg-[#0B0B0F] overflow-hidden"
             >
               <img
@@ -799,11 +802,12 @@ const nextKey = computed(() => ORDERED_KEYS[(currentIndex.value + 1) % ORDERED_K
                 class="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
               <div
+                v-if="study.liveUrl"
                 class="pointer-events-none absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#08080A]/90 via-[#08080A]/45 to-transparent flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300"
               >
                 <span class="font-mono text-xs text-amber-300 font-semibold">Launch live production site &nearr;</span>
               </div>
-            </a>
+            </component>
           </div>
 
           <!-- Interactive Floor Flow Stage (Ausum Private ERP) -->

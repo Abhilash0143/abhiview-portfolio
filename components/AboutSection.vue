@@ -100,7 +100,7 @@ const rawExperience: ExperienceNode[] = [
       'Working directly with clinics, founders, and local businesses to handle design, logos, full-stack code, SEO, and hosting.',
     highlights: [
       'Ship complete client websites and web apps from Figma prototypes to Cloudflare and Vercel production.',
-      'Projects start at just ₹10,000, covering template-style launches, custom builds, and full source handovers.',
+      'Flexible project scopes covering template-style launches, custom builds, and full source handovers.',
     ],
     projects: [
       {

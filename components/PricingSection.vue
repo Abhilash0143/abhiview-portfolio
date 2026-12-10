@@ -31,18 +31,10 @@ const { leftCardStyle, centerCardStyle, rightCardStyle, wingsHidden } = usePlanD
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-col items-center lg:items-end gap-2.5 sm:gap-3 shrink-0">
-          <div class="px-3.5 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl bg-amber-500/10 border border-amber-500/40 text-center lg:text-right">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-amber-300 hidden sm:block mb-0.5">
-              Flexible Scopes
-            </span>
-            <span class="font-display text-sm sm:text-2xl font-bold text-alabaster">
-              <span class="sm:hidden">From </span><span class="hidden sm:inline">Starting at just </span><span class="text-amber-400">&#8377;10,000</span>
-            </span>
-          </div>
+        <div class="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            class="px-3.5 py-2.5 sm:px-4 sm:py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-[11px] sm:text-xs text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer text-center"
+            class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 font-mono text-xs text-zinc-300 hover:text-amber-400 transition-colors cursor-pointer text-center"
             @click="emit('navigate', 'compare')"
           >
             Compare Plans &rarr;
